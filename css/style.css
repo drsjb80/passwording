@@ -72,6 +72,11 @@ nav a[aria-current="page"] {
   user-select: all;
 }
 
+.copy-status {
+  color: var(--muted);
+  margin-left: 0.5rem;
+}
+
 /* Keep a wide tree from pushing the page sideways on phones. */
 .tree {
   overflow-x: auto;

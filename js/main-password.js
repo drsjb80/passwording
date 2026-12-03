@@ -1,4 +1,4 @@
 // Entry point for passwords.html.
 import { attachPasswordForm } from "./password.js";
 
-attachPasswordForm(document);
+attachPasswordForm(document, navigator.clipboard);

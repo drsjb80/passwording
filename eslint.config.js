@@ -5,7 +5,13 @@ export default [
     languageOptions: {
       ecmaVersion: 2024,
       sourceType: "module",
-      globals: { document: "readonly", globalThis: "readonly" },
+      globals: {
+        document: "readonly",
+        globalThis: "readonly",
+        navigator: "readonly",
+        setTimeout: "readonly",
+        clearTimeout: "readonly",
+      },
     },
     rules: {
       "no-undef": "error",

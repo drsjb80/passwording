@@ -1,5 +1,6 @@
 // Random-character password generator.
 import { randomChoice, shuffled } from "./random.js";
+import { copyText } from "./copy.js";
 
 export const CHARACTER_SETS = Object.freeze({
   lowers: "abcdefghijklmnopqrstuvwxyz",
@@ -38,12 +39,20 @@ export function generatePassword(options) {
   return shuffled(characters).join("");
 }
 
-// Wires the generator to the form on passwords.html.
-export function attachPasswordForm(document) {
+// How long the "Copied!" message stays up.
+const STATUS_MILLISECONDS = 3000;
+
+// Wires the generator and Copy button to the form on passwords.html.
+export function attachPasswordForm(document, clipboard) {
   const form = document.getElementById("password-form");
   const output = document.getElementById("password-result");
+  const copyButton = document.getElementById("password-copy");
+  const copyStatus = document.getElementById("password-copy-status");
+  let statusTimer = null;
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    copyStatus.textContent = "";
     try {
       // textContent, not innerHTML: the result is data, never markup.
       output.textContent = generatePassword({
@@ -53,8 +62,19 @@ export function attachPasswordForm(document) {
         numbers: document.getElementById("numbers").checked,
         symbols: document.getElementById("symbols").checked,
       });
+      copyButton.disabled = false;
     } catch (error) {
       output.textContent = error.message;
+      // Don't let an error message be copied as if it were a password.
+      copyButton.disabled = true;
     }
+  });
+
+  copyButton.addEventListener("click", async () => {
+    copyStatus.textContent = await copyText(output.textContent, clipboard);
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(() => {
+      copyStatus.textContent = "";
+    }, STATUS_MILLISECONDS);
   });
 }
