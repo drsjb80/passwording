@@ -2,4 +2,4 @@
 import { attachPassphraseForm } from "./passphrase.js";
 import { WORDS } from "./words.js";
 
-attachPassphraseForm(document, WORDS);
+attachPassphraseForm(document, WORDS, navigator.clipboard);

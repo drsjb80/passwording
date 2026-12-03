@@ -1,5 +1,6 @@
 // XKCD-style passphrase generator (https://xkcd.com/936/).
 import { randomChoice } from "./random.js";
+import { attachCopyButton } from "./copy.js";
 
 export const MIN_WORDS = 3;
 export const MAX_WORDS = 6;
@@ -73,12 +74,17 @@ export function generatePassphrase(options, words) {
   return chosen.join(options.separator);
 }
 
-// Wires the generator to the form on passphrases.html.
-export function attachPassphraseForm(document, words) {
+// Wires the generator and Copy button to the form on passphrases.html.
+export function attachPassphraseForm(document, words, clipboard) {
   const form = document.getElementById("passphrase-form");
   const output = document.getElementById("passphrase-result");
+  const copyButton = document.getElementById("passphrase-copy");
+  const copyStatus = document.getElementById("passphrase-copy-status");
+  attachCopyButton(copyButton, output, copyStatus, clipboard);
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    copyStatus.textContent = "";
     try {
       // textContent, not innerHTML: "&" separators must not become entities.
       output.textContent = generatePassphrase({
@@ -88,8 +94,11 @@ export function attachPassphraseForm(document, words) {
         numbers: document.getElementById("numbers").checked,
         symbols: document.getElementById("symbols").checked,
       }, words);
+      copyButton.disabled = false;
     } catch (error) {
       output.textContent = error.message;
+      // Don't let an error message be copied as if it were a passphrase.
+      copyButton.disabled = true;
     }
   });
 }

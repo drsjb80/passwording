@@ -33,7 +33,7 @@
   leaving out offensive ones. Each word adds about 13 bits of strength, so
   four words give about 53 bits and six give about 80. Hit
   &ldquo;Generate!&rdquo; as many times as you'd like to get a memorable
-  phrase. In general, you shouldn't need numbers, upper case, or symbols
+  phrase, then &ldquo;Copy&rdquo; to paste it. In general, you shouldn't need numbers, upper case, or symbols
   unless a site requires them, as long as the phrase is longer than 16 or so
   characters. These are best for the few passwords you have to type or
   remember yourself, such as the one that unlocks your password keeper. You
@@ -63,6 +63,8 @@
     </label>
     <button type="submit">Generate!</button>
     <div><output id="passphrase-result" class="result" aria-live="polite"></output></div>
+    <button type="button" id="passphrase-copy" disabled>Copy</button>
+    <span id="passphrase-copy-status" class="copy-status" aria-live="polite"></span>
   </form>
 
   <footer>
