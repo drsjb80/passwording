@@ -36,14 +36,16 @@
     you'll have to remember every place you used that same password.</li>
     <li><strong>Remember as few passwords as possible:</strong> one to unlock
     your machine and one to unlock your password safe.</li>
-    <li><strong>Use authenticators:</strong> software such as Microsoft or
-    Google Authenticator, or hardware such as a YubiKey. See
-    <a href="mfa.html">multi-factor authentication</a>.</li>
+    <li><strong>Use authenticators:</strong> software such as
+    <a href="https://www.microsoft.com/en-us/security/mobile-authenticator-app">Microsoft Authenticator</a>
+    or <a href="https://support.google.com/accounts/answer/1066447">Google Authenticator</a>,
+    or hardware such as a <a href="https://www.yubico.com/products/">YubiKey</a>.
+    See <a href="mfa.html">multi-factor authentication</a>.</li>
   </ul>
 
   <h2>Which kind of password?</h2>
 
-  <p>Click a box to go to its generator.</p>
+  <p>The blue boxes are links: click one to open that generator or tool.</p>
 
   <div class="tree">
 <pre class="mermaid">
@@ -53,13 +55,14 @@ flowchart TD
   and is lower security OK?"}
   mixture{"Do I need to choose the mix of
   letters, numbers and symbols?"}
-  xkcd["XKCD-style passphrase"]
-  mine["My password generator,
-  saved in the browser's safe"]
+  xkcd["XKCD-style passphrase:
+  open my passphrase generator →"]
+  mine["Open my password generator →
+  then save it in the browser's safe"]
   builtin["The browser's built-in generator and safe.
   Make sure it syncs somewhere:
   Firefox Sync, or signed in to Google"]
-  keepass["KeePass to generate and save.
+  keepass["KeePass to generate and save →
   Works on every platform
   and is widely trusted"]
 
@@ -70,9 +73,12 @@ flowchart TD
   mixture -- Yes --> mine
   mixture -- No --> builtin
 
-  click xkcd href "passphrases.html"
-  click mine href "passwords.html"
-  click keepass href "https://keepass.info/"
+  click xkcd href "passphrases.html" "Open the XKCD-style passphrase generator"
+  click mine href "passwords.html" "Open the random password generator"
+  click keepass href "https://keepass.info/" "Go to keepass.info"
+
+  classDef link fill:#e7f0fb,stroke:#0b5cad,stroke-width:2px,color:#0b5cad
+  class xkcd,mine,keepass link
 </pre>
   </div>
 
