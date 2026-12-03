@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Read-only token: this workflow only checks the code.
+permissions:
+  contents: read
+
+jobs:
+  test-and-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Actions are pinned to full commit SHAs so a moved tag can't change them.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: 22
+
+      - name: Unit tests
+        run: npm test
+
+      - name: ESLint
+        run: npm run lint
+
+      # Fails the build if a page loads a script from anywhere but this site
+      # and the pinned Mermaid, or loads one without an integrity hash.
+      - name: Check external scripts
+        run: |
+          bad=$(grep -n '<script[^>]*src="http' *.html | grep -v 'cdn.jsdelivr.net/npm/mermaid@' || true)
+          if [ -n "$bad" ]; then echo "Unexpected external script:"; echo "$bad"; exit 1; fi
+          if grep -A2 'cdn.jsdelivr.net/npm/mermaid@' index.html | grep -q 'integrity="sha384-'; then
+            echo "Mermaid is pinned with SRI."
+          else
+            echo "Mermaid script is missing its integrity hash"; exit 1
+          fi

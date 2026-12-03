@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Mermaid draws the tree as an SVG with inline styles, hence
+       'unsafe-inline' for styles only; scripts stay locked down. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Passwording</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@12.3.0/dist/mermaid.min.js"
+          integrity="sha384-HHW54r639fK42Ip0coGF3mz8oSiGn0eEoWNTLs75X7H63pLSDBa0Tqs0RwGmLlXE"
+          crossorigin="anonymous"></script>
+  <script type="module" src="js/main-index.js"></script>
+</head>
+<body>
+  <nav>
+    <a href="index.html" aria-current="page">Start here</a>
+    <a href="mfa.html">Multi-factor authentication</a>
+    <a href="passwords.html">Passwords</a>
+    <a href="passphrases.html">Passphrases</a>
+  </nav>
+
+  <h1>Passwording</h1>
+
+  <p>My current recommendations for logging in safely.</p>
+
+  <h2>General guidelines</h2>
+
+  <ul>
+    <li><strong>Use biometrics whenever available</strong>, for example a
+    browser or system keychain you unlock with your fingerprint.</li>
+    <li><strong>Never reuse passwords.</strong> When a site is compromised,
+    you'll have to remember every place you used that same password.</li>
+    <li><strong>Remember as few passwords as possible:</strong> one to unlock
+    your machine and one to unlock your password safe.</li>
+    <li><strong>Use authenticators:</strong> software such as Microsoft or
+    Google Authenticator, or hardware such as a YubiKey. See
+    <a href="mfa.html">multi-factor authentication</a>.</li>
+  </ul>
+
+  <h2>Which kind of password?</h2>
+
+  <p>Click a box to go to its generator.</p>
+
+  <div class="tree">
+<pre class="mermaid">
+flowchart TD
+  pronounce{"Does it need to be pronounceable?"}
+  browser{"Will I use it in a browser,
+  and is lower security OK?"}
+  mixture{"Do I need to choose the mix of
+  letters, numbers and symbols?"}
+  xkcd["XKCD-style passphrase"]
+  mine["My password generator,
+  saved in the browser's safe"]
+  builtin["The browser's built-in generator and safe.
+  Make sure it syncs somewhere:
+  Firefox Sync, or signed in to Google"]
+  keepass["KeePass to generate and save.
+  Works on every platform
+  and is widely trusted"]
+
+  pronounce -- Yes --> xkcd
+  pronounce -- No --> browser
+  browser -- Yes --> mixture
+  browser -- No --> keepass
+  mixture -- Yes --> mine
+  mixture -- No --> builtin
+
+  click xkcd href "passphrases.html"
+  click mine href "passwords.html"
+  click keepass href "https://keepass.info/"
+</pre>
+  </div>
+
+  <ul>
+    <li><a href="mfa.html">Multi-factor authentication</a>: what to turn on,
+    from strongest to weakest.</li>
+    <li><a href="passwords.html">Passwords</a>: why long and random, and a
+    generator that runs in your browser.</li>
+    <li><a href="passphrases.html">Passphrases</a>: XKCD-style phrases for the
+    few passwords you have to remember.</li>
+  </ul>
+
+  <footer>
+    <a href="https://github.com/drsjb80/passwording">Source on GitHub</a>.
+  </footer>
+</body>
+</html>

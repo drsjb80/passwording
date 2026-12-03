@@ -1,0 +1,91 @@
+:root {
+  --bg: #ffffff;
+  --text: #1f2328;
+  --muted: #59636e;
+  --link: #0b5cad;
+  --border: #d0d7de;
+  --panel: #f6f8fa;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --text: #e6edf3;
+    --muted: #9198a1;
+    --link: #58a6ff;
+    --border: #3d444d;
+    --panel: #151b23;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  margin: 0 auto;
+  max-width: 46rem;
+  padding: 1rem 16px 3rem;
+}
+
+a { color: var(--link); }
+
+nav {
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  padding-bottom: 0.75rem;
+}
+
+nav a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.generator {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.generator label {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  max-width: 20rem;
+}
+
+.generator button {
+  font: inherit;
+  margin-top: 0.5rem;
+  padding: 0.35rem 1rem;
+}
+
+.result {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 1.15rem;
+  margin-top: 0.75rem;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+/* Keep a wide tree from pushing the page sideways on phones. */
+.tree {
+  overflow-x: auto;
+}
+
+.tree pre.mermaid {
+  margin: 0;
+  text-align: center;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 2.5rem;
+  padding-top: 0.75rem;
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Passphrases</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main-passphrase.js"></script>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Start here</a>
+    <a href="mfa.html">Multi-factor authentication</a>
+    <a href="passwords.html">Passwords</a>
+    <a href="passphrases.html" aria-current="page">Passphrases</a>
+  </nav>
+
+  <h1>XKCD-style passphrases</h1>
+
+  <p>There are a number of sites that generate XKCD-style passphrases (see
+  <a href="https://xkcd.com/936/">xkcd.com/936</a>). Most generate the
+  passphrases on their server, meaning they have your IP address and the
+  passphrase they generated for you. Being the type that doesn't trust others
+  to generate my passwords, I wrote some JavaScript to do the same in my
+  browser, using the browser's cryptographic random number generator.</p>
+
+  <p>The words are the 10,176 distinct five to eight letter words from
+  Google's 20,000 most popular English words
+  (<a href="https://github.com/first20hours/google-10000-english">first20hours/google-10000-english</a>),
+  leaving out offensive ones. Each word adds about 13 bits of strength, so
+  four words give about 53 bits and six give about 80. Hit
+  &ldquo;Generate!&rdquo; as many times as you'd like to get a memorable
+  phrase. In general, you shouldn't need numbers, upper case, or symbols
+  unless a site requires them, as long as the phrase is longer than 16 or so
+  characters. These are best for the few passwords you have to type or
+  remember yourself, such as the one that unlocks your password keeper. You
+  can view <a href="https://github.com/drsjb80/passwording">the source</a> to
+  see how it works if you're curious.</p>
+
+  <form id="passphrase-form" class="generator">
+    <label>Number of words
+      <select id="count">
+        <option>3</option>
+        <option selected>4</option>
+        <option>5</option>
+        <option>6</option>
+      </select>
+    </label>
+    <label>Include numbers <input id="numbers" type="checkbox"></label>
+    <label>Include random upper case <input id="uppers" type="checkbox"></label>
+    <label>Include symbols <input id="symbols" type="checkbox"></label>
+    <label>Word separators
+      <select id="separator">
+        <option value=" " selected>Spaces</option>
+        <option value="-">Dashes</option>
+        <option value="_">Underscores</option>
+        <option value="&amp;">Ampersands</option>
+        <option value="">None</option>
+      </select>
+    </label>
+    <button type="submit">Generate!</button>
+    <div><output id="passphrase-result" class="result" aria-live="polite">Result</output></div>
+  </form>
+
+  <footer>
+    First posted in 2015 at
+    <a href="https://www.drsjb80.org/2015/08/xkcd-style-password-generator.html">drsjb80.org</a>.
+    <a href="https://github.com/drsjb80/passwording">Source on GitHub</a>.
+  </footer>
+</body>
+</html>

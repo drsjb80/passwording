@@ -1,0 +1,10 @@
+{
+  "name": "passwording",
+  "private": true,
+  "type": "module",
+  "description": "Password recommendations and in-browser generators",
+  "scripts": {
+    "test": "node --test test/",
+    "lint": "npx --yes eslint@9.39.1 js test"
+  }
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Multi-factor Authentication</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">Start here</a>
+    <a href="mfa.html" aria-current="page">Multi-factor authentication</a>
+    <a href="passwords.html">Passwords</a>
+    <a href="passphrases.html">Passphrases</a>
+  </nav>
+
+  <h1>Multi-factor authentication</h1>
+
+  <p>A password, however good, can be phished, guessed, or leaked in someone
+  else's breach. Multi-factor authentication (MFA) adds a second thing an
+  attacker would also need: something you have, like your phone or a hardware
+  key, on top of something you know. Turn it on wherever it's offered,
+  starting with your email, since email is how every other password gets
+  reset.</p>
+
+  <h2>From strongest to weakest</h2>
+
+  <ol>
+    <li><strong>Passkeys and hardware security keys</strong> (YubiKeys, for
+    example). These can't be phished: the key checks which site it's talking
+    to and won't answer a fake one. A passkey can replace the password
+    entirely.</li>
+    <li><strong>Authenticator apps</strong>, such as Microsoft Authenticator
+    or Google Authenticator, that show a code that changes every 30 seconds. Much better than a password alone, but a convincing fake
+    site can still ask you for the current code.</li>
+    <li><strong>Push approvals</strong> (&ldquo;Is this you signing
+    in?&rdquo;). Never approve one you didn't start; attackers send a flood of
+    them hoping you'll tap yes.</li>
+    <li><strong>Text messages (SMS) and voice calls.</strong> Better than
+    nothing, but the weakest choice: phone numbers can be stolen by convincing
+    a carrier to move them to an attacker's SIM.</li>
+  </ol>
+
+  <h2>Don't lock yourself out</h2>
+
+  <p>Save the recovery codes a site gives you when you turn on MFA, in your
+  password keeper or on paper somewhere safe. If you use hardware keys,
+  register two and keep the spare somewhere else.</p>
+
+  <footer>
+    <a href="https://github.com/drsjb80/passwording">Source on GitHub</a>.
+  </footer>
+</body>
+</html>
